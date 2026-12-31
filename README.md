@@ -31,7 +31,7 @@ this question.
 Haversack runs on your own machine (macOS or Linux). Install straight from GitHub, no registry needed:
 
 ```bash
-npm install -g github:ruco-dev/haversack   # builds on install; gives you the `haversack` command
+npm install -g https://github.com/ruco-dev/haversack/tarball/main   # gives you the `haversack` command
 haversack init ~/haversack-data            # creates your private notes repository
 haversack help
 ```
