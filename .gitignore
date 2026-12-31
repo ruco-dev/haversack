@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Haversack derived index: always rebuildable from the Markdown files (spec §10.1).
+.haversack/
+# Local secrets for development only.
+.env

@@ -1,0 +1,6 @@
+dist
+coverage
+node_modules
+pnpm-lock.yaml
+# Fixture files are test data: their exact bytes matter (including the broken one).
+test/fixtures

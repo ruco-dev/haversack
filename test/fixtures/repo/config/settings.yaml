@@ -1,0 +1,8 @@
+# Haversack repository settings (fixture).
+schema_version: 1
+default_privacy: personal
+commit:
+  squash_window_seconds: 60
+  human_edit_commit_after_idle_minutes: 10
+watcher:
+  debounce_ms: 2000

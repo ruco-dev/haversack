@@ -1,0 +1,2 @@
+# Skill promotion policy. Default: manual review only (no auto_promote rules).
+auto_promote: []

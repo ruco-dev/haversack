@@ -1,0 +1,8 @@
+# Clients and what they may do. Only token HASHES are stored here, never tokens.
+clients:
+  claude-desktop:
+    token_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    access: read-write
+    namespaces: ["**"]
+    privacy_ceiling: personal
+    skill_rights: [create, update]

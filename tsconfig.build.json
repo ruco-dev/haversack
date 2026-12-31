@@ -1,0 +1,10 @@
+{
+  // Production build: compile src/ only, emit to dist/ with the same folder layout.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "exclude": ["**/*.test.ts"]
+}

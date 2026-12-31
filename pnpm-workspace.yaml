@@ -1,0 +1,5 @@
+# Dependencies allowed to run install scripts.
+# esbuild: used by Vitest and tsx. better-sqlite3: ships prebuilt binaries for macOS, Linux and Windows, so its install script (a source build) is not needed.
+allowBuilds:
+  esbuild: true
+  better-sqlite3: false

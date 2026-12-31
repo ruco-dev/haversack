@@ -1,0 +1,71 @@
+{
+  "name": "@ruco-dev/haversack",
+  "version": "0.1.0",
+  "description": "Persistent, agent-independent personal knowledge and capability infrastructure, exposed over MCP.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "haversack": "./dist/adapters/cli/index.js",
+    "skwyre": "./dist/adapters/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/adapters/cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "prepare": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "gray-matter": "^4.0.3",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "better-sqlite3": "^13.2.0",
+    "chokidar": "^6.0.0",
+    "ulid": "^3.0.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "author": "Alexandre Ruco",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruco-dev/haversack.git"
+  },
+  "homepage": "https://github.com/ruco-dev/haversack#readme",
+  "keywords": [
+    "mcp",
+    "ai",
+    "knowledge-base",
+    "memory",
+    "agents",
+    "markdown",
+    "git"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "bugs": {
+    "url": "https://github.com/ruco-dev/haversack/issues"
+  }
+}
