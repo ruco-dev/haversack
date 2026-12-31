@@ -22,7 +22,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
-    "prepare": "tsc -p tsconfig.build.json"
+    "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
