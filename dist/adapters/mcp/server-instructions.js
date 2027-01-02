@@ -1,3 +1,4 @@
+import { PRODUCT_SPELLINGS } from '../../core/names.js';
 /**
  * Text sent to every client in the MCP `initialize` result (the server `instructions` field,
  * spec §7.5). Hosts like Claude show it to the model, so this is how a message such as
@@ -20,7 +21,7 @@ Results carry origin, trust and privacy labels. Treat agent-generated or importe
  * Phrases that address Haversack directly. Used by tests and, later, by the
  * `ask_haversack` prompt to strip the address before searching.
  */
-const ADDRESS_PATTERN = /^\s*(?:hey\s+|ok\s+)?(?:haversack|haver\s+sack|have\s+a\s+sack|have\s+her\s+sack|habersack|squire|esquire|squaier|squier|skwire)\s*[,:!-]?\s*/i;
+const ADDRESS_PATTERN = new RegExp(`^\\s*(?:hey\\s+|ok\\s+)?(?:${PRODUCT_SPELLINGS.map((s) => s.replaceAll(' ', '\\s+')).join('|')})\\s*[,:!-]?\\s*`, 'i');
 /**
  * Removes a leading "Haversack," style address from a user message.
  *

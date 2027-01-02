@@ -7,6 +7,7 @@
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { PRODUCT_NAME, PRODUCT_SPELLINGS } from './names.js';
 import { normalizeTag } from './tags.js';
 /** The names of the personas in the repository, sorted. A missing folder means none. */
 export async function listPersonas(root) {
@@ -22,16 +23,49 @@ export async function listPersonas(root) {
     }
 }
 /**
- * Reads a persona by name, ignoring case and accents ("Maria" finds `maria.md`).
+ * Every way the surname may arrive: as written, as dictation spells it, and, while the surname
+ * is the product's name, every spelling known for the product.
+ */
+export function surnameSpellings({ surname, heardAs }) {
+    const isProductName = normalizeTag(surname) === normalizeTag(PRODUCT_NAME);
+    return [surname, ...heardAs, ...(isProductName ? PRODUCT_SPELLINGS : [])];
+}
+/** The name a persona introduces itself with: file `maria-clara` → "Maria Clara <surname>". */
+export function fullName(name, surname) {
+    const given = name
+        .split(/[-_ ]+/)
+        .filter(Boolean)
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    // A file that already carries the surname (`rui-haversack`) does not get it twice.
+    return normalizeTag(name).endsWith(`-${normalizeTag(surname)}`) ? given : `${given} ${surname}`;
+}
+/**
+ * Reads a persona by first or full name, ignoring case and accents ("Maria" finds `maria.md`).
  *
- * Only names returned by {@link listPersonas} are ever opened, so the input cannot be used to
- * reach another file.
+ * An exact match with a file name wins; otherwise a trailing surname is removed and the rest is
+ * matched again. Only names returned by {@link listPersonas} are ever opened, so the input cannot
+ * be used to reach another file.
  *
+ * @param surnames the spellings of the surname, from {@link surnameSpellings}
  * @returns the persona, or `null` when there is none with that name
  */
-export async function readPersona(root, name) {
+export async function readPersona(root, name, surnames = []) {
+    const known = await listPersonas(root);
+    const match = (wanted) => known.find((candidate) => normalizeTag(candidate) === wanted);
     const wanted = normalizeTag(name);
-    const found = (await listPersonas(root)).find((known) => normalizeTag(known) === wanted);
+    let found = match(wanted);
+    // Longest first, so that a longer spelling is never cut by a shorter one.
+    const suffixes = surnames
+        .map((surname) => `-${normalizeTag(surname)}`)
+        .sort((a, b) => b.length - a.length);
+    for (const suffix of suffixes) {
+        if (found !== undefined)
+            break;
+        if (wanted.endsWith(suffix)) {
+            found = match(wanted.slice(0, -suffix.length));
+        }
+    }
     if (found === undefined) {
         return null;
     }
