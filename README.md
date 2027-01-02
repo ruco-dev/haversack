@@ -20,6 +20,11 @@ addressed to "Haversack" means: search the knowledge base first, then answer fro
 and cite them. The fixture note `knowledge/notes/travel-plans-2027.md` is the test case for exactly
 this question.
 
+Personas carry "Haversack" as their surname, so saying a full name wakes Haversack and calls that
+persona in one go (`<name>` is any persona of yours):
+
+> <name> Haversack, what did we decide about the domain?
+
 ## Requirements
 
 - Node.js ≥ 22
@@ -146,7 +151,21 @@ Run `pnpm build` after code changes. Tools: `knowledge_search`, `knowledge_get`,
 `knowledge_update`, `inbox_list`, `inbox_read`, `skills_search`, `skills_get`, `tags_list`, `persona_list`, `persona_get`.
 
 Personas are Markdown files in `personas/<name>.md`, written by you; agents can only read them.
-Call one with "Haversack, chama a <nome>".
+Call one by its full name, "<name> Haversack", or with "Haversack, chama a <nome>". For the rest of
+that chat the first name is enough, and another persona's first name switches. In a new chat a
+first name alone calls nobody. Noticing the name is up to the agent, which follows the
+instructions the server sends; see `docs/specs/persona-full-names.md`.
+
+The surname can be changed in `config/settings.yaml` of your data repository (new sessions pick it
+up, no restart needed):
+
+```yaml
+personas:
+  surname: Haversack # 2 to 30 letters, spaces, hyphens or apostrophes
+  heard_as: [] # other ways voice dictation writes your surname, at most 10
+```
+
+A value that cannot be used falls back to the default, and `haversack status` says why.
 
 Documents live directly in `knowledge/` and are organised by tags: Portuguese, singular, lower
 case, 2 to 5 per document. The server refuses subfolders and more than 5 tags, and reuses the

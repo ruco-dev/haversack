@@ -1,6 +1,6 @@
 # Haversack: calling a persona by full name
 
-Status: ready for implementation; decision 1 in §8 reverses something discussed earlier, read it first
+Status: implemented; the manual checks of A8 are still to be done
 Author: Claude Opus 5.6 with Alexandre Ruco · 2027-01-02
 Builds on: `conversation-memory.md` (§4.4, the routine)
 Implementer: read this whole file first, then the README. One commit per step. Do not push
@@ -195,6 +195,12 @@ timeout: 30 minutes without activity by default, kept in the adapter. Not part o
 | 2   | Surname                        | "Haversack" by default, configurable, one per installation. Proposed; the user has not objected                  |
 | 3   | New `wake` tool                | No, extend `persona_get` (§4.5)                                                                                  |
 | 4   | First name alone in a new chat | Calls nobody                                                                                                     |
+
+## Differences between the spec and the implementation
+
+- The instructions say "or by its old name, "Squire"" where they said "first name", which now
+  means something else.
+- The list of spellings lives in `src/core/names.ts`.
 
 ## 9. Risks
 

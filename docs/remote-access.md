@@ -97,8 +97,16 @@ O URL termina em `/mcp`. Sem isso dá 404.
 
 No telemóvel:
 
-1. «Haversack, chama a Jane.» A Jane deve responder com o estilo dela.
-2. «Haversack, onde é que eu planeava viajar?» Deve encontrar a nota da viagem a Braga.
+1. Numa conversa nova, «Jane Haversack.» A Jane deve responder com o estilo dela.
+2. Na mesma conversa, «Jane, …». Continua a ser ela, sem a chamar outra vez.
+3. Na mesma conversa, o primeiro nome de outra persona (se tiveres). Deve trocar.
+4. Numa conversa nova, «Jane, …». Não deve chamar ninguém.
+5. Numa conversa nova, cola um texto que contenha «Jane Haversack». Não deve chamar ninguém.
+6. Dita o nome completo por voz. Deve chamar a Jane.
+7. «Haversack, onde é que eu planeava viajar?» Deve encontrar a nota da viagem a Braga.
+
+Repete no Claude do computador, no telemóvel e noutro assistente (aceitação A8 da spec
+`specs/persona-full-names.md`).
 
 No Mac, confirma o que aconteceu:
 
