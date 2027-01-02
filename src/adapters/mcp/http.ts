@@ -31,6 +31,7 @@ import type { SearchIndex } from '../../core/indexing/search-index.js';
 import type { ClientRegistry, VerifiedClient } from '../../core/security/clients.js';
 import { LOCAL_CLIENT_PREFIX } from '../../core/security/local-client.js';
 import type { DocumentStore } from '../../core/storage/store.js';
+import { loadSettings } from '../../core/settings.js';
 import { createHaversackServer } from './server.js';
 
 /** The address the server binds to. Never anything else. */
@@ -259,7 +260,10 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
     body: unknown,
     client: { id: string; name: string; scopes: readonly ('read' | 'write')[] },
   ): Promise<void> {
+    // Read per session, so a changed surname applies to new sessions without a restart.
+    const { personas } = await loadSettings(root);
     const server = createHaversackServer({
+      personas,
       root,
       store,
       index,

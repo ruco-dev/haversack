@@ -24,6 +24,7 @@ import { createServer } from 'node:http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { LOCAL_CLIENT_PREFIX } from '../../core/security/local-client.js';
+import { loadSettings } from '../../core/settings.js';
 import { createHaversackServer } from './server.js';
 /** The address the server binds to. Never anything else. */
 const LISTEN_HOST = '127.0.0.1';
@@ -145,7 +146,10 @@ export async function startHttpServer(options) {
     }
     /** Opens a session for an authenticated client and answers its `initialize` request. */
     async function openSession(req, res, body, client) {
+        // Read per session, so a changed surname applies to new sessions without a restart.
+        const { personas } = await loadSettings(root);
         const server = createHaversackServer({
+            personas,
             root,
             store,
             index,

@@ -147,6 +147,12 @@ describe('search, reindex and status', () => {
     expect(result.output).toContain('broken.md');
   });
 
+  it('reports settings that cannot be used', async () => {
+    await mkdir(join(dir, 'config'), { recursive: true });
+    await writeFile(join(dir, 'config/settings.yaml'), 'personas:\n  surname: "4"\n');
+    expect((await cli(['status'])).output).toContain('Settings     config/settings.yaml');
+  });
+
   it('shows the status', async () => {
     const { code, output } = await cli(['status']);
     expect(code).toBe(0);
