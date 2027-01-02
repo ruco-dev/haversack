@@ -17,6 +17,7 @@ import { SearchIndex, } from '../../core/indexing/search-index.js';
 import { ClientRegistry, RegistryError } from '../../core/security/clients.js';
 import { ensureLocalClient, readLocalToken } from '../../core/security/local-client.js';
 import { scanForSecrets } from '../../core/security/secrets.js';
+import { loadSettings } from '../../core/settings.js';
 import { InFlight, isErrno } from '../../core/storage/fs.js';
 import { GitRepository } from '../../core/storage/git.js';
 import { DOCUMENT_TYPES } from '../../core/storage/ids.js';
@@ -323,6 +324,7 @@ export async function statusCommand(args, ctx) {
     const pending = await git.pendingChanges();
     const remote = await git.remoteUrl();
     const inbox = await inboxItems(root);
+    const { problems } = await loadSettings(root);
     return withIndex(root, (index) => {
         const stats = index.stats();
         const invalid = stats.invalidFiles;
@@ -332,6 +334,7 @@ export async function statusCommand(args, ctx) {
                 remote,
                 pendingChanges: pending.length,
                 inbox: inbox.length,
+                settingsProblems: problems,
                 ...stats,
             });
         }
@@ -343,6 +346,9 @@ export async function statusCommand(args, ctx) {
             ctx.out(`Inbox        ${String(inbox.length)} item${inbox.length === 1 ? '' : 's'} waiting`);
             if (invalid > 0) {
                 ctx.out(`Unreadable   ${String(invalid)} file${invalid === 1 ? '' : 's'} (run "haversack reindex" for details)`);
+            }
+            for (const problem of problems) {
+                ctx.out(`Settings     ${problem}`);
             }
         }
         return invalid > 0 ? 2 : 0;

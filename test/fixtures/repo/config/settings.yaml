@@ -6,3 +6,7 @@ commit:
   human_edit_commit_after_idle_minutes: 10
 watcher:
   debounce_ms: 2000
+# The surname personas carry: saying "<name> <surname>" calls one.
+personas:
+  surname: Haversack
+  heard_as: []
