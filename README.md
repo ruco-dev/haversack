@@ -36,7 +36,8 @@ persona in one go (`<name>` is any persona of yours):
 Haversack runs on your own machine (macOS or Linux). Install straight from GitHub, no registry needed:
 
 ```bash
-npm install -g https://github.com/ruco-dev/haversack/tarball/main   # gives you the `haversack` command
+# --allow-remote=root: npm 12 refuses URL installs (EALLOWREMOTE) unless you allow the package you name
+npm install -g --allow-remote=root https://github.com/ruco-dev/haversack/tarball/main   # gives you the `haversack` command
 haversack init ~/haversack-data            # creates your private notes repository
 haversack help
 ```
