@@ -670,7 +670,8 @@ export async function mcpCommand(args, ctx) {
         return 0;
     }
     const repository = await openRepository(root, ctx);
-    const server = createHaversackServer(repository);
+    const { personas } = await loadSettings(repository.root);
+    const server = createHaversackServer({ ...repository, personas });
     const closed = new Promise((resolveClosed) => {
         server.server.onclose = resolveClosed;
     });

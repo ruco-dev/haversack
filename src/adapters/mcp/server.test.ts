@@ -410,6 +410,16 @@ describe('personas', () => {
     expect((await call('persona_get', { name: '../inbox/idea' })).value['error']).toBe('not_found');
   });
 
+  it('calls a persona by full name and lists the others when there is none', async () => {
+    await mkdir(join(root, 'personas'));
+    await writeFile(join(root, 'personas/jane.md'), 'Espirituosa e franca.\n');
+    const found = await call('persona_get', { name: 'Jane have a sack' });
+    expect(found.value).toMatchObject({ name: 'jane', full_name: 'Jane Haversack' });
+
+    const missing = await call('persona_get', { name: 'Alfred Haversack' });
+    expect(missing.value).toMatchObject({ error: 'not_found', available: ['jane'] });
+  });
+
   it('does not let an agent change anything outside knowledge/', async () => {
     const result = await call('knowledge_update', {
       path: 'personas/jane.md',

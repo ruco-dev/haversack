@@ -4,6 +4,7 @@ import type { ConversationStore } from '../../core/conversations/index.js';
 import type { SearchIndex } from '../../core/indexing/search-index.js';
 import type { ClientScope } from '../../core/security/clients.js';
 import type { DocumentStore } from '../../core/storage/store.js';
+import { type PersonaSettings } from '../../core/settings.js';
 /** What the server needs: the store (writes), the index (search) and the repository folder. */
 export interface HaversackServerDeps {
     readonly root: string;
@@ -20,6 +21,8 @@ export interface HaversackServerDeps {
     readonly audit?: AuditLog;
     /** Where conversations are kept. Without it the conversation tools are not offered. */
     readonly conversations?: ConversationStore;
+    /** The surname personas carry. Without it, the default. */
+    readonly personas?: PersonaSettings;
 }
 /**
  * Whether an instruction applies. Only the user's own instructions do: an agent cannot make a

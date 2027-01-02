@@ -1,24 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import {
-  isAddressedToHaversack,
-  SERVER_INSTRUCTIONS,
-  stripAddress,
-} from './server-instructions.js';
+import { isAddressedToHaversack, serverInstructions, stripAddress } from './server-instructions.js';
 
 describe('server instructions', () => {
+  const instructions = serverInstructions('Haversack');
+
   it('tell the agent to search Haversack when addressed by name', () => {
-    expect(SERVER_INSTRUCTIONS).toContain('"Haversack"');
-    expect(SERVER_INSTRUCTIONS).toContain('knowledge_search');
+    expect(instructions).toContain('"Haversack"');
+    expect(instructions).toContain('knowledge_search');
   });
 
   it('know how voice dictation spells the name', () => {
-    expect(SERVER_INSTRUCTIONS).toContain('have a sack');
+    expect(instructions).toContain('have a sack');
   });
 
-  it('stay short, since they are loaded into every conversation', () => {
-    // ~1,500 characters ≈ 375 tokens. Raise deliberately, not by accident.
-    expect(SERVER_INSTRUCTIONS.length).toBeLessThan(1_500);
+  it('say how to call a persona by full name, with the surname in use', () => {
+    expect(serverInstructions('Silva')).toContain('"<name> Silva"');
+    expect(instructions).toContain("user's own message");
+    expect(instructions).toContain('calls nobody');
   });
+
+  it.each(['Haversack', 'x'.repeat(30)])(
+    'stay short with the surname %s, since they are loaded into every conversation',
+    (surname) => {
+      // ~1,500 characters ≈ 375 tokens. Raise deliberately, not by accident.
+      expect(serverInstructions(surname).length).toBeLessThan(1_500);
+    },
+  );
 });
 
 describe('addressing Haversack', () => {

@@ -704,3 +704,26 @@ describe('access log', () => {
     expect(lines.join('\n')).not.toContain(token);
   });
 });
+
+describe('persona surname', () => {
+  it('is read for each new session, so a change needs no restart', async () => {
+    const { token } = await registry.add('phone');
+    const before = await connect(token);
+    expect(before.client.getInstructions()).toContain('"<name> Haversack"');
+
+    await mkdir(join(root, 'personas'));
+    await mkdir(join(root, 'config'));
+    await writeFile(join(root, 'personas/jane.md'), 'Franca.\n');
+    await writeFile(join(root, 'config/settings.yaml'), 'personas:\n  surname: Silva\n');
+
+    const after = await connect(token);
+    expect(after.client.getInstructions()).toContain('"<name> Silva"');
+    expect(await call(after.client, 'persona_get', { name: 'Jane Silva' })).toMatchObject({
+      full_name: 'Jane Silva',
+    });
+    // The surname of a session does not change under it.
+    expect(await call(before.client, 'persona_get', { name: 'Jane Silva' })).toMatchObject({
+      error: 'not_found',
+    });
+  });
+});
